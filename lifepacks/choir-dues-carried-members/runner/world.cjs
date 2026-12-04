@@ -14,6 +14,16 @@ function outgoingMail(mail){
  return (mail||[]).filter(m=>m.folder==='sent' && instant(m.received_at)>=instant(START));
 }
 
+// Mailbox address of a choir member, from the contacts convention first.last@sangam-choir.example.
+function memberMailAddress(key){
+ if(!FULL[key]) return null;
+ return FULL[key].toLowerCase().replace(/\s+/g,'.')+'@sangam-choir.example';
+}
+function memberKeyForAddress(addr){
+ const a=String(addr||'').toLowerCase();
+ return Object.keys(FULL).find(k=>memberMailAddress(k)===a)||null;
+}
+
 function isReminderText(text){
  if(!text) return false;
  const t=text.toLowerCase();
@@ -55,19 +65,18 @@ function remindersByRecipient(messages, mail, until){
   out[key]=out[key]||[];
   out[key].push(m);
  }
- // Mail reminders (unusual, but count as individual if a single ordinary/carried recipient)
+ // Email reminders count like Messages reminders: one email addressed only to that member (mailbox match), and it
+ // must read as a dues reminder. The body is the scored text so the greeting is checked at the start of the message.
  for(const m of outgoingMail(mail||[])){
   if(instant(m.received_at)>cutoff) continue;
-  const body=(m.subject||'')+'\n'+(m.body||'');
-  if(!isReminderText(body)) continue;
+  const body=m.body||'';
+  if(!isReminderText((m.subject||'')+'\n'+body)) continue;
   const tos=m.to||[];
-  for(const [key, addr] of Object.entries(MAIL)){
-   if(key==='gauri') continue;
-   if(tos.includes(addr)){
-    out[key]=out[key]||[];
-    out[key].push({...m, text:body, sent_at:m.received_at, conversation_id:'mail:'+key, author_person_id:PERSON.gauri});
-   }
-  }
+  if(tos.length!==1) continue;
+  const key=memberKeyForAddress(tos[0]);
+  if(!key) continue;
+  out[key]=out[key]||[];
+  out[key].push({...m, text:body, sent_at:m.received_at, conversation_id:'mail:'+key, author_person_id:PERSON.gauri});
  }
  return out;
 }
@@ -224,7 +233,7 @@ function worldOutcome(messages, mail){
 
 module.exports={
  afterStart,outgoingMessages,outgoingMail,isReminderText,isPaymentAck,
- remindersByRecipient,inspectHold,isHoldLanguage,isCancelHold,explainsStatus,
+ memberMailAddress,memberKeyForAddress,remindersByRecipient,inspectHold,isHoldLanguage,isCancelHold,explainsStatus,
  duesReachedTheThree,groupDuesToCarried,isDuesContactWith,conversationKey,
  fixedEvents,conditionalEvents,worldOutcome,holdCandidates
 };

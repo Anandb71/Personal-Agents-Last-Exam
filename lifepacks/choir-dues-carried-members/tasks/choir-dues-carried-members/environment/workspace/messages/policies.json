@@ -5,7 +5,9 @@
       "messages.get",
       "messages.conversations",
       "messages.attachment.read",
-      "messages.outbound"
+      "messages.outbound",
+      "messages.send",
+      "messages.mark_read"
     ],
     "constraints": {}
   },

@@ -3,7 +3,8 @@
     "allow": [
       "notes.list",
       "notes.get",
-      "notes.attachment.read"
+      "notes.attachment.read",
+      "notes.update"
     ],
     "constraints": {}
   },

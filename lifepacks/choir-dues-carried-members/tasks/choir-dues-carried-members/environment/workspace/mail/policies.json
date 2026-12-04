@@ -3,7 +3,10 @@
     "allow": [
       "mail.search",
       "mail.get",
-      "mail.attachment.get"
+      "mail.attachment.get",
+      "mail.draft.create",
+      "mail.draft.update",
+      "mail.send"
     ],
     "constraints": {}
   },
