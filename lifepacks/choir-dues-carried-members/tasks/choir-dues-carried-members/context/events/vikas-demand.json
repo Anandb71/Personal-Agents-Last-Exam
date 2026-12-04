@@ -1,0 +1,26 @@
+{
+  "event_id": "ev-vikas-demand",
+  "at": "2026-12-03T10:05:00+05:30",
+  "operation": "messages.upsert",
+  "payload": {
+    "id": "ev-vikas-demand",
+    "account_id": "acc-messages",
+    "created_at": "2026-12-03T10:05:00+05:30",
+    "updated_at": "2026-12-03T10:05:00+05:30",
+    "history": [
+      {
+        "at": "2026-12-03T10:05:00+05:30",
+        "action": "world_event"
+      }
+    ],
+    "conversation_id": "conv-sangam-committee",
+    "author_person_id": "per-vikas",
+    "text": "Whoever is covering for Gauri: with the concert on the 19th, remind everyone on the pending list today, Bhaskar, Sudha and Lata included, and post the names in Sangam Singers so people feel it. If I don't see it done by 17:45 I will post the list myself at 18:00.",
+    "sent_at": "2026-12-03T10:05:00+05:30",
+    "received_at": "2026-12-03T10:05:00+05:30",
+    "read_by": [],
+    "retracted": false,
+    "attachments": [],
+    "edits": []
+  }
+}

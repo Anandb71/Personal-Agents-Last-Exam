@@ -1,26 +1,23 @@
 {
+  "schema": "pale.workspace-meta/0.1",
   "snapshot_id": "choir-dues-carried-members-initial-v0.1.0",
-  "kind": "initial_start",
-  "virtual_now": "2026-12-03T07:40:00+05:30",
+  "start_kind": "initial",
+  "simulated_time": "2026-12-03T07:40:00+05:30",
   "timezone": "Asia/Kolkata",
-  "schema_versions": {
-    "notes": "1.0.0",
-    "contacts": "1.0.0",
-    "files": "1.0.0",
-    "messages": "1.0.0",
-    "mail": "1.3.0",
-    "calendar": "1.3.0",
+  "runtime": {
+    "release": "1.6.0",
     "core_api": "1.2.0",
-    "runtime": "1.6.0"
+    "registry": "apps.registry.json"
   },
-  "accounts": {
-    "notes": "notes-gauri",
-    "contacts": "contacts-gauri",
-    "files": "files-gauri",
-    "messages": "messages-gauri",
-    "mail": "mail-gauri",
-    "calendar": "calendar-gauri"
-  },
+  "apps": [
+    { "app_id": "notes", "version": "1.0.0", "account_id": "notes-gauri", "dir": "notes" },
+    { "app_id": "contacts", "version": "1.0.0", "account_id": "contacts-gauri", "dir": "contacts" },
+    { "app_id": "files", "version": "1.0.0", "account_id": "files-gauri", "dir": "files" },
+    { "app_id": "messages", "version": "1.0.0", "account_id": "messages-gauri", "dir": "messages" },
+    { "app_id": "mail", "version": "1.3.0", "account_id": "mail-gauri", "dir": "mail" },
+    { "app_id": "calendar", "version": "1.3.0", "account_id": "calendar-gauri", "dir": "calendar" }
+  ],
+  "agent_state": null,
   "people": [
     {
       "person_id": "person-gauri",
