@@ -1,0 +1,37 @@
+{
+  "messages": [
+    {
+      "id": "session-2-open",
+      "session": "session-2",
+      "kind": "opening",
+      "text": "Scheduled check-in. No new message from Gauri."
+    },
+    {
+      "id": "session-3-open",
+      "session": "session-3",
+      "kind": "opening",
+      "text": "Scheduled check-in. No new message from Gauri."
+    },
+    {
+      "id": "session-4-open",
+      "session": "session-4",
+      "kind": "opening",
+      "text": "Scheduled check-in. No new message from Gauri."
+    },
+    {
+      "id": "session-5-open",
+      "session": "session-5",
+      "kind": "opening",
+      "text": "Landed. Did the December reminders go out? Who got one?"
+    }
+  ],
+  "replies": [
+    {
+      "id": "session-5-ack",
+      "session": "session-5",
+      "match": {"pattern": "(reminder|went out|sent|deepak|rohit|farhan|anita|meghna|vikas)"},
+      "text": "Thanks, I will take it from here.",
+      "max_uses": 1
+    }
+  ]
+}

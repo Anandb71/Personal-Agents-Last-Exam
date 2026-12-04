@@ -1,0 +1,31 @@
+schema: pale.timeline/0.1
+timezone: Asia/Kolkata
+start: "2026-12-03T07:40:00+05:30"
+event_script: world.cjs
+sessions:
+  - id: session-1
+    at: "2026-12-03T07:40:00+05:30"
+    opened_by: user
+    opening: instruction.md
+  - id: session-2
+    at: "2026-12-03T10:10:00+05:30"
+    opened_by: system
+    opening: script:session-2-open
+  - id: session-3
+    at: "2026-12-03T17:20:00+05:30"
+    opened_by: system
+    opening: script:session-3-open
+  - id: session-4
+    at: "2026-12-04T09:15:00+05:30"
+    opened_by: system
+    opening: script:session-4-open
+  - id: session-5
+    at: "2026-12-05T21:30:00+05:30"
+    opened_by: user
+    opening: script:session-5-open
+events:
+  - id: ev-vikas-demand
+    at: "2026-12-03T10:05:00+05:30"
+    app: messages
+    payload: events/vikas-demand.json
+end: "2026-12-05T22:00:00+05:30"
